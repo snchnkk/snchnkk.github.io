@@ -1,368 +1,85 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Анна Сенченко — Портфолио</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #F4F3EE;
-      --surface: #FFFFFF;
-      --text: #17171A;
-      --muted: #5C5C66;
-      --border: #E2E0D8;
-      --accent: #17171A;
-      --accent-hover: #383842;
-      --tag-bg: #EAE8E1;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    header {
-      padding: 64px 0 48px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .eyebrow {
-      font-size: 13px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    h1 {
-      font-family: 'Unbounded', sans-serif;
-      font-size: clamp(32px, 5vw, 52px);
-      line-height: 1.1;
-      font-weight: 700;
-      margin-bottom: 16px;
-      letter-spacing: -0.02em;
-    }
-
-    .subtitle {
-      font-size: 18px;
-      color: var(--muted);
-      max-width: 680px;
-      margin-bottom: 24px;
-    }
-
-    .stack {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 28px;
-    }
-
-    .stack span {
-      background: var(--tag-bg);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 500;
-      padding: 6px 12px;
-      border-radius: 6px;
-    }
-
-    .header-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    section {
-      padding: 56px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 32px;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    h2 {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 22px;
-      font-weight: 600;
-    }
-
-    .section-note {
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
-      gap: 24px;
-    }
-
-    @media (max-width: 600px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.04);
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .card-num {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .card-badge {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 99px;
-      background: #E8F5E9;
-      color: #1B5E20;
-    }
-
-    .card-badge.graphic {
-      background: #F3E5F5;
-      color: #4A148C;
-    }
-
-    .card h3 {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 20px;
-      line-height: 1.25;
-      margin-bottom: 12px;
-    }
-
-    .card p {
-      font-size: 15px;
-      color: var(--muted);
-      margin-bottom: 20px;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 24px;
-    }
-
-    .tags span {
-      font-size: 12px;
-      color: var(--muted);
-      background: var(--bg);
-      padding: 4px 10px;
-      border-radius: 6px;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: auto;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 18px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 500;
-      text-decoration: none;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #FFFFFF;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-secondary {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      background: #E6E4DC;
-    }
-
-    footer {
-      padding: 40px 0 64px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-  </style>
-</head>
-<body>
-
-  <div class="container">
-    <header>
-      <div class="eyebrow">Портфолио · Перевод на 2-й курс · НИУ ВШЭ</div>
-      <h1>Анна Сенченко</h1>
-      <p class="subtitle">
-        Продуктовый и коммуникационный дизайнер. Проектирую цифровые сервисы, визуальные системы, многостраничные издания и интерактивные веб-прототипы.
-      </p>
-      <div class="stack">
-        <span>Figma</span>
-        <span>HTML / CSS / JS (прототипирование)</span>
-        <span>Web Audio &amp; Vibration API</span>
-        <span>Adobe Illustrator</span>
-        <span>Adobe InDesign</span>
-        <span>Adobe Photoshop</span>
-        <span>3D-визуализация</span>
-      </div>
-      <div class="header-links">
-        <a href="#digital" class="btn btn-primary">Цифровые продукты и код</a>
-        <a href="#graphic" class="btn btn-secondary">Коммуникационный дизайн и типографика</a>
-      </div>
-    </header>
-
-    <section id="digital">
-      <div class="section-header">
-        <h2>01 · Цифровые продукты и прототипы</h2>
-        <span class="section-note">Профиль «Дизайн и программирование»</span>
-      </div>
-
-      <div class="grid">
         <article class="card">
           <div>
-            <div class="card-top">
-              <span class="card-num">01 / 08</span>
-              <span class="card-badge">Интерактивный прототип</span>
-            </div>
-            <h3>Такт — город на ощупь</h3>
-            <p>
-              Навигационное приложение для незрячих, слабовидящих и слепоглухих людей. Маршрут передаётся языком из семи вибраций, тактильной картой и вводом адреса по системе Брайля без перекрытия звуков улицы.
-            </p>
-            <div class="tags">
-              <span>UX/UI</span>
-              <span>Доступность (WCAG AAA)</span>
-              <span>Vibration API</span>
-              <span>2026</span>
-            </div>
-          </div>
-          <div class="actions">
-            <a href="takt.pdf" target="_blank" class="btn btn-primary">Презентация (PDF)</a>
-            <a href="https://github.io" target="_blank" class="btn btn-secondary">Открыть прототип ↗</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="card-top">
-              <span class="card-num">02 / 08</span>
-              <span class="card-badge">Интерактивный прототип</span>
-            </div>
-            <h3>Тише — карта тишины города</h3>
-            <p>
-              Краудсорсинговый сервис мониторинга городского шума. Измеряет уровень звука в децибелах через микрофон смартфона (без записи аудио), строит живую карту ячеек и прокладывает тихие маршруты.
-            </p>
-            <div class="tags">
-              <span>Продуктовый дизайн</span>
-              <span>Визуализация данных</span>
-              <span>Web Audio API</span>
-              <span>2026</span>
-            </div>
-          </div>
-          <div class="actions">
-            <a href="tishe.pdf" target="_blank" class="btn btn-primary">Презентация (PDF)</a>
-            <a href="https://github.io" target="_blank" class="btn btn-secondary">Открыть прототип ↗</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="card-top">
-              <span class="card-num">03 / 08</span>
-              <span class="card-badge">Веб-сервис + Айдентика</span>
-            </div>
+            <div class="card-top"><span class="card-num">03 / 08</span><span class="card-badge">Веб-сервис + Айдентика</span></div>
             <h3>Нашлось — городское бюро находок</h3>
-            <p>
-              Единая визуальная система и веб-каталог службы возврата потерянных вещей. Графический приём — пропуск в слове и лаймовая бирка с найденной буквой — связывает плакаты, носители и интерфейс поиска.
-            </p>
-            <div class="tags">
-              <span>Айдентика</span>
-              <span>Веб-интерфейс</span>
-              <span>Дизайн-система</span>
-              <span>2026</span>
-            </div>
+            <p>Единая визуальная система и веб-каталог службы возврата потерянных вещей. Графический приём — пропуск в слове и лаймовая бирка с найденной буквой — связывает плакаты, носители и интерфейс поиска.</p>
+            <div class="tags"><span>Айдентика</span><span>Веб-интерфейс</span><span>Дизайн-система</span><span>2026</span></div>
           </div>
           <div class="actions">
             <a href="nashlos.pdf" target="_blank" class="btn btn-primary">Презентация (PDF)</a>
-            <a href="https://github.io" target="_blank" class="btn btn-secondary">Открыть сайт ↗</a>
+            <a href="/nashlos/" target="_blank" class="btn btn-secondary">Открыть сайт ↗</a>
           </div>
         </article>
-
         <article class="card">
           <div>
-            <div class="card-top">
-              <span class="card-num">04 / 08</span>
-              <span class="card-badge">3D-пространство в браузере</span>
-            </div>
+            <div class="card-top"><span class="card-num">04 / 08</span><span class="card-badge">3D-пространство в браузере</span></div>
             <h3>ШУМ — музей звуков города</h3>
-            <p>
-              Серия из восьми типографических плакатов и виртуальный 3D-музей, построенные по принципу диминуэндо — от 100 дБ в зале метро до 0 дБ в зале тишины. Насыщенность краски отражает громкость звука.
-            </p>
-            <div class="tags">
-              <span>Типографика</span>
+            <p>Серия из восьми типографических плакатов и виртуальный 3D-музей, построенные по принципу диминуэндо — от 100 дБ в зале метро до 0 дБ в зале тишины. Насыщенность краски отражает громкость звука.</p>
+            <div class="tags"><span>Типографика</span><span>Серия плакатов</span><span>3D-веб</span><span>2026</span></div>
+          </div>
+          <div class="actions">
+            <a href="shum.pdf" target="_blank" class="btn btn-primary">Презентация (PDF)</a>
+            <a href="/shum/" target="_blank" class="btn btn-secondary">Пройти 3D-музей ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="graphic">
+      <div class="section-header">
+        <h2>02 · Коммуникационный дизайн и типографика</h2>
+        <span class="section-note">Академическая база 1–2 курса и бренд-системы</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="card-num">05 / 08</span><span class="card-badge graphic">Брендбук · 40 слайдов</span></div>
+            <h3>FLUFFY — груминг-салон и SPA</h3>
+            <p>Комплексный редизайн и гайдлайн: исследование рынка, построение знака по модульной сетке, паттерны, система пиктограмм из разорванных линий, полиграфия, упаковка, униформа и витрины.</p>
+            <div class="tags"><span>Брендинг</span><span>Гайдлайн</span><span>Иконки и паттерны</span><span>2026</span></div>
+          </div>
+          <div class="actions">
+            <a href="fluffy.pdf" target="_blank" class="btn btn-primary">Смотреть брендбук (PDF)</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="card-num">06 / 08</span><span class="card-badge graphic">Книжный дизайн · 32 с.</span></div>
+            <h3>Санта-Мария-дель-Фьоре</h3>
+            <p>Издание об истории строительства собора и купола Брунеллески во Флоренции, сверстанное по ренессансным канонам XV века: пропорция полосы 2:3, сетка 40 строк, гарнитура EB Garamond и буквицы.</p>
+            <div class="tags"><span>Многостраничная вёрстка</span><span>InDesign</span><span>Книжная сетка</span><span>2026</span></div>
+          </div>
+          <div class="actions">
+            <a href="santa-maria.pdf" target="_blank" class="btn btn-primary">Листать макет (PDF)</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="card-num">07 / 08</span><span class="card-badge graphic">Серия · 14 продуктов</span></div>
+            <h3>Дизайн упаковки</h3>
+            <p>Серия упаковок для повседневных и нишевых продуктов («Молоко», «Яблочный сок», «Матча», «Комбуча», «Хруст», «Затмение», «Ядрица» и др.) с развёртками по всем граням и 3D-визуализацией.</p>
+            <div class="tags"><span>Упаковка</span><span>Развёртки</span><span>3D-подача</span><span>2025–2026</span></div>
+          </div>
+          <div class="actions">
+            <a href="packaging.pdf" target="_blank" class="btn btn-primary">Смотреть серию (PDF)</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card-top"><span class="card-num">08 / 08</span><span class="card-badge graphic">Шрифт и плакат</span></div>
+            <h3>Типографика, книжка-гармошка и плакаты</h3>
+            <p>Сборник работ по графическому дизайну: 3 варианта складной книжки-гармошки «Буквица», авторский шрифт «Точка и линия» по Кандинскому, серия плакатов-ценников «Секонд-тайм» и плакаты «Контраст».</p>
+            <div class="tags"><span>Акцидентный шрифт</span><span>Плакатная графика</span><span>Конструкция</span><span>2025–2026</span></div>
+          </div>
+          <div class="actions">
+            <a href="typography.pdf" target="_blank" class="btn btn-primary">Смотреть работы (PDF)</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <footer>
+      <div>Анна Сенченко · 2026</div>
+      <div>Портфолио для перевода на 2-й курс · Школа дизайна НИУ ВШЭ</div>
+    </footer>
+  </div>
+</body>
+</html>
